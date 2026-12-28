@@ -6,25 +6,27 @@ Been building software for over twenty years now. Started with PHP and MySQL bac
 
 ### 2026, the recap
 
-In January this page said I was "building digital circuses and assembling troupes of clowns. I mean agentic workflows." That was the whole plan. By December, an orchestrator written in Dart was building and merging more than half of its own changes. It took about four rebuilds to get there.
+In January this page said I was "building digital circuses and assembling troupes of clowns. I mean agentic workflows." That was the whole plan. By December, an orchestrator written in Dart was building and merging more than half of its own changes. It took five versions to get there.
 
-**Winter: the circus.** It started with [OpenClaw](https://github.com/openclaw/openclaw) (still called Clawdbot that week), then [Gas Town](https://github.com/gastownhall/gastown) and [Beads](https://github.com/gastownhall/beads), and a swarm of agents with job titles like mayor, deacon, and polecat. In February I counted 55 commits. The swarm didn't stick. Beads did: every version since has tracked its work there. In March I started **swift-infer**, so some of the models could run at home.
+**Version one: the circus (January).** A cast of named agents on [OpenClaw](https://github.com/openclaw/openclaw), still called Clawdbot that week, with an agent named Chad coordinating. Within days it had a Go daemon, a web dashboard, and a README that needed a section on which parts actually worked. In March I deleted all of it.
 
-**Spring: the factory.** The swarm became a loop: discover, specify, committee, build, review, merge. It ran first on a custom Go controller, then as a [Gas City](https://github.com/gastownhall/gascity) pack. Leonard started in May, because agents that write apps need a way to use them. In June, Chad, the agent who used to keep this README current, was put on ice.
+**Version two: three skills (March).** One to plan, one to supervise, one to build, connected by nothing but [beads](https://github.com/gastownhall/beads). It lasted two weeks and taught me that agents skip prose. Scripts don't get skipped.
 
-**Summer: all Dart.** On June 11 I started [genesis](https://github.com/memento-engineering/genesis) and [the_grid](https://github.com/memento-engineering/the_grid), and [memento.engineering](https://github.com/memento-engineering) became the home for all of it. The idea was to treat a running system of agents as a reconciled tree, the way Flutter treats widgets: **mount = spawn, unmount = kill**. The first packages reached pub.dev four days later. Butane, a Bluetooth plugin I'd started in 2023, finally shipped at the end of July.
+**Version three: factoryskills (April to June).** A Go CLI that enforced a lifecycle, later a [Gas City](https://github.com/gastownhall/gascity) pack. This is where the committee of critics showed up, and some version of it has reviewed the work ever since. It's also where I kept rebuilding the same state machine, until I worked out why: I was treating beads as Jira for agents. They're closer to RAM for agents, pointers to objects with edges between them.
 
-**Fall: the rewrite.** the_grid worked. It ran the org from July to October, and it had grown too big for a proof of concept with one operator. So I froze it and started **grid** on October 4, built on what the first one proved. Nine days later grid landed its first change to itself.
+**Version four: [the_grid](https://github.com/memento-engineering/the_grid) (June to October).** All Dart, and the start of [memento.engineering](https://github.com/memento-engineering). It began as a port of Gas City's reconciler, which worked but felt procedural. So I deleted 40,000 lines of port and made the running system a reconciled tree, the way Flutter treats widgets: **mount = spawn, unmount = kill**. That idea held up. Storing every step of every run as a bead did not. In August I found a 24-day-old database at 17 GB, and about 80% of its commits were twelve stuck steps retrying.
 
-**December: closing the loop.** grid has now merged more than 300 of its own pull requests and about 165 more across six other repos. It also got pickier: a spec is reviewed before anything is built, critics return findings by severity instead of letter grades, and each pull request gets a note on how it got through review. The other December project was proof. [dafny_dart](https://github.com/memento-engineering/dafny_dart) turns verified [Dafny](https://dafny.org) into plain Dart, and the citation graph inside `decisions` already runs on code it generated.
+**Version five: grid (October to now).** A rewrite that treats the_grid as a spec, not a source. Work lives in beads, and what a run does at machine speed lives somewhere else. I started it October 4, and on October 13 it landed its first change to itself, with me standing over it. It has now merged more than 300 of its own pull requests, plus about 165 across six other repos. Specs get reviewed before anything is built, and critics return findings by severity instead of letter grades.
+
+Along the way, Leonard started in May so agents could use the apps they were writing. Butane, a Bluetooth plugin I'd begun in 2023, finally shipped in July. And December went partly to proof: [dafny_dart](https://github.com/memento-engineering/dafny_dart) turns verified [Dafny](https://dafny.org) into plain Dart, and the citation graph inside `decisions` already runs on code it generated.
 
 ### The year in numbers
 
 - **~3,350** commits on `main` across the org and Butane, about four in five written or co-written by agents
 - **~2,300** pull requests merged
-- **~5,000** beads tracked across thirteen work graphs
+- **~5,000** beads tracked across thirteen work graphs, **~89%** closed
 - **48** packages on pub.dev, up from zero in January. Sixteen belong to the first grid, which is now archived
-- **1** orchestrator retired by its own replacement
+- **5** orchestrators, four of them retired
 
 ### Where it all landed
 
